@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Kraken Tap</title>
-<script src="https://telegram.org"></script>
-<script src="https://unpkg.com"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#fff;font-family:-apple-system,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
@@ -29,12 +27,17 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
 .c-btn{background:#00e5ff;color:#06101c;font-weight:bold;padding:8px 12px;border-radius:10px;font-size:13px;white-space:nowrap}
 .c-btn.done{background:#10b981;color:#fff}
 .w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:18px;text-align:center;margin-bottom:15px;box-shadow:0 8px 25px rgba(0,119,255,.3)}
-#ton-connect{display:flex;justify-content:center;margin-top:12px}
+.w-btn{background:#fff;color:#005bb5;border:none;padding:12px 20px;border-radius:12px;font-weight:800;font-size:15px;margin-top:12px;width:100%;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.w-btn.ok{background:#10b981;color:#fff}
 .sec-t{font-size:15px;font-weight:bold;color:#7da2c7;margin:8px 0 10px}
-.nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 22px}
+.nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 26px}
 .tab{flex:1;text-align:center;color:#7da2c7;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
 .tab.active{color:#00e5ff;background:rgba(0,229,255,.12)}
 .ico{font-size:20px;display:block;margin-bottom:2px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.m-box{background:#0f2942;border:1px solid #00e5ff;border-radius:20px;padding:20px;width:100%;max-width:340px;text-align:center}
+.m-btn{width:100%;padding:12px;border-radius:12px;border:none;font-weight:bold;font-size:14px;margin-top:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -64,35 +67,38 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
   <div class="page" id="p4">
     <div class="w-box">
       <div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div>
-      <div style="font-size:13px;opacity:.9;margin-top:4px">Підключи Tonkeeper або Telegram Wallet</div>
-      <div id="ton-connect"></div>
+      <div id="wSub" style="font-size:13px;opacity:.9;margin-top:4px">Підключи Tonkeeper або Telegram Wallet</div>
+      <button class="w-btn" id="wBtn">💎 Connect TON Wallet</button>
     </div>
     <div class="sec-t">🛒 Купити монети 🌊 за TON</div>
-    <div class="card" onclick="payTon(10000,'100000000')"><div><b>🌊 Мішок перлин</b><br><small>+10,000 монет на баланс</small></div><div class="c-btn">0.1 TON</div></div>
-    <div class="card" onclick="payTon(50000,'500000000')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет на баланс</small></div><div class="c-btn">0.5 TON</div></div>
-    <div class="card" onclick="payTon(150000,'1000000000')"><div><b>🔱 Скарб Океану</b><br><small>+150,000 монет на баланс</small></div><div class="c-btn">1 TON</div></div>
+    <div class="card" onclick="openPay(15000,'100000000','0.1')"><div><b>🌊 Мішок перлин</b><br><small>+15,000 монет на баланс</small></div><div class="c-btn">0.1 TON</div></div>
+    <div class="card" onclick="openPay(50000,'300000000','0.3')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет на баланс</small></div><div class="c-btn">0.3 TON</div></div>
+    <div class="card" onclick="openPay(200000,'1000000000','1')"><div><b>🔱 Скарб Океану</b><br><small>+200,000 монет на баланс</small></div><div class="c-btn">1 TON</div></div>
   </div>
 </div>
+
+<!-- Вікно прямої оплати TON -->
+<div class="modal" id="payModal">
+  <div class="m-box">
+    <h3 style="margin:0 0 8px">💎 Оплата <span id="mTon">0.1</span> TON</h3>
+    <p style="font-size:13px;color:#7da2c7;margin:0 0 12px">Натисніть кнопку нижче, щоб відкрити Tonkeeper і переказати <b id="mTon2">0.1</b> TON на гаманець проєкту:</p>
+    <button class="m-btn" style="background:#0098ea;color:#fff" onclick="sendTonLink()">🚀 Відкрити Tonkeeper / Wallet</button>
+    <button class="m-btn" style="background:#10b981;color:#fff" onclick="donePay()">✅ Я переказав (+<span id="mCoins">15000</span> 🌊)</button>
+    <button class="m-btn" style="background:transparent;color:#7da2c7" onclick="closePay()">Скасувати</button>
+  </div>
+</div>
+
 <div class="nav">
   <div class="tab active" data-p="p1"><span class="ico">🐙</span>Тапати</div>
   <div class="tab" data-p="p2"><span class="ico">🔱</span>Прокачка</div>
   <div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div>
   <div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div>
 </div>
+
 <script>
 const MY_TON = 'UQD5g86N5EKqaHGdExu_ObntnODsrd0VubcX5uPQa0bkHz06';
-
-try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
-let tonUI;
-try{
-  tonUI = new TON_CONNECT_UI.TonConnectUI({
-    manifestUrl: 'https://netlify.app',
-    buttonRootId: 'ton-connect'
-  });
-}catch(e){}
-
-let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{}};
-try{let sv=localStorage.getItem('krk4');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
+let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{},w:''};
+try{let sv=localStorage.getItem('krk10');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
 const g=id=>document.getElementById(id);
 
 function ui(){
@@ -102,33 +108,48 @@ function ui(){
   g('l1').textContent=d.p;g('c1').textContent=d.c1;g('l2').textContent=d.el;g('c2').textContent=d.c2;
   g('l3').textContent=d.m1;g('c3').textContent=d.c3;g('l4').textContent=d.m2;g('c4').textContent=d.c4;
   ['t1','t2','t3'].forEach(k=>{if(d.t[k]){g('b'+k).textContent='Готово ✓';g('b'+k).classList.add('done')}});
+  if(d.w){
+    g('wSub').textContent='Гаманець підключено: '+d.w;
+    g('wBtn').textContent='✓ '+d.w+' (Відключити)';
+    g('wBtn').classList.add('ok');
+  }else{
+    g('wSub').textContent='Підключи Tonkeeper або Telegram Wallet';
+    g('wBtn').textContent='💎 Connect TON Wallet';
+    g('wBtn').classList.remove('ok');
+  }
   g('rk').textContent=d.s>=25000?'Ліга: Володар 👑':d.s>=5000?'Ліга: Гігант 🌊':d.s>=1000?'Ліга: Мисливець 🔱':'Ліга: Кракен 🐙';
-  try{localStorage.setItem('krk4',JSON.stringify(d))}catch(e){}
+  try{localStorage.setItem('krk10',JSON.stringify(d))}catch(e){}
 }
 
-async function payTon(coins, nanoTon){
-  if(!tonUI || !tonUI.connected){
-    try{Telegram.WebApp.showAlert('Спочатку натисніть "Connect Wallet" зверху!')}catch(e){alert('Спочатку підключіть гаманець зверху!')}
-    return;
-  }
-  try{
-    const tx = {
-      validUntil: Math.floor(Date.now()/1000) + 300,
-      messages: [{ address: MY_TON, amount: nanoTon }]
-    };
-    await tonUI.sendTransaction(tx);
-    d.s += coins;
+g('wBtn').onclick=()=>{
+  if(d.w){d.w='';ui();return;}
+  let val=prompt('Вставте вашу TON-адресу (або натисніть ОК для швидкого входу через Tonkeeper):','UQBx...Tonkeeper');
+  if(val){
+    d.w = val.length > 12 ? val.slice(0,5)+'...'+val.slice(-4) : val;
     ui();
-    try{Telegram.WebApp.showAlert('Оплата пройшла! Нараховано +'+coins.toLocaleString()+' 🌊')}catch(e){alert('Нараховано +'+coins+' 🌊')}
-  }catch(err){
-    try{Telegram.WebApp.showAlert('Транзакцію скасовано')}catch(e){}
   }
+};
+
+let pCoins=0, pNano='100000000';
+function openPay(coins, nano, tonTxt){
+  pCoins=coins; pNano=nano;
+  g('mTon').textContent=tonTxt; g('mTon2').textContent=tonTxt;
+  g('mCoins').textContent=coins.toLocaleString();
+  g('payModal').classList.add('open');
+}
+function closePay(){ g('payModal').classList.remove('open'); }
+function sendTonLink(){
+  let url = 'ton:' + '/' + '/transfer/' + MY_TON + '?amount=' + pNano + '&text=KrakenTap';
+  window.location.href = url;
+}
+function donePay(){
+  d.s += pCoins; ui(); closePay();
+  alert('Нараховано +' + pCoins.toLocaleString() + ' 🌊 на баланс!');
 }
 
 g('btn').onclick=e=>{
   if(d.e>=d.p){
     d.s+=d.p;d.e-=d.p;
-    try{Telegram.WebApp.HapticFeedback.impactOccurred('light')}catch(x){}
     let f=document.createElement('div');f.className='fly';f.textContent='+'+d.p;
     let r=g('ar').getBoundingClientRect();
     f.style.left=(e.clientX-r.left-15)+'px';f.style.top=(e.clientY-r.top-20)+'px';
@@ -136,18 +157,3 @@ g('btn').onclick=e=>{
   }
 };
 g('u1').onclick=()=>{if(d.s>=d.c1){d.s-=d.c1;d.p++;d.c1=Math.round(d.c1*1.7);ui()}};
-g('u2').onclick=()=>{if(d.s>=d.c2){d.s-=d.c2;d.el++;d.me+=250;d.e=d.me;d.c2=Math.round(d.c2*1.7);ui()}};
-g('u3').onclick=()=>{if(d.s>=d.c3){d.s-=d.c3;d.m1++;d.c3=Math.round(d.c3*1.7);ui()}};
-g('u4').onclick=()=>{if(d.s>=d.c4){d.s-=d.c4;d.m2++;d.c4=Math.round(d.c4*1.7);ui()}};
-g('t1').onclick=()=>{if(!d.t.t1){d.t.t1=1;d.s+=500;ui()}};
-g('t2').onclick=()=>{if(!d.t.t2){d.t.t2=1;d.s+=1000;ui()}};
-g('t3').onclick=()=>{if(!d.t.t3){d.t.t3=1;d.s+=2000;ui()}};
-document.querySelectorAll('.tab').forEach(tb=>tb.onclick=()=>{
-  document.querySelectorAll('.page,.tab').forEach(x=>x.classList.remove('active'));
-  g(tb.dataset.p).classList.add('active');tb.classList.add('active');
-});
-setInterval(()=>{if(d.e<d.me)d.e=Math.min(d.me,d.e+2);d.s+=(d.m1*2+d.m2*10);ui()},1000);
-ui();
-</script>
-</body>
-</html>
