@@ -1,83 +1,67 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Gift Hub</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#fff;font-family:-apple-system,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.top{text-align:center;padding:15px;background:rgba(6,16,28,.6)}
-.row{display:flex;justify-content:space-between;font-size:13px;color:#7da2c7;margin-bottom:8px}
-.badge{background:rgba(0,229,255,.15);color:#00e5ff;padding:3px 10px;border-radius:10px;font-weight:bold}
-.bal{font-size:38px;font-weight:800}
-.pages{flex:1;overflow-y:auto;padding:15px}
-.page{display:none;height:100%;flex-direction:column}
-.page.active{display:flex}
-.area{flex:1;display:flex;justify-content:center;align-items:center;position:relative}
-#btn{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#00d2ff,#005bb5);border:10px solid rgba(0,229,255,.25);box-shadow:0 0 45px rgba(0,180,255,.4);font-size:84px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.08s}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#090a0f;color:#fff;font-family:sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;justify-content:space-between;padding:12px 16px;background:#11141d;font-weight:700;font-size:14px}
+.lvl{background:#00f2fe;color:#000;padding:2px 8px;border-radius:10px;font-size:12px}
+.bal{text-align:center;padding:14px 0 6px;font-size:38px;font-weight:900}
+.pph{text-align:center;color:#8a94a6;font-size:12px;margin-bottom:8px}
+.main{flex:1;overflow-y:auto;padding:10px 14px}
+.pg{display:none;height:100%;flex-direction:column}.pg.act{display:flex}
+.zn{flex:1;display:flex;justify-content:center;align-items:center;position:relative}
+#btn{width:210px;height:210px;border-radius:50%;background:radial-gradient(#2b354f,#111522);border:5px solid #1e263d;box-shadow:0 0 40px rgba(0,242,254,.25);font-size:88px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.06s}
 #btn:active{transform:scale(.92)}
-.fly{position:absolute;font-size:26px;font-weight:bold;color:#00e5ff;pointer-events:none;animation:up .7s ease-out forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-80px)}}
-.en-txt{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}
-.bar{height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
-.fill{height:100%;background:linear-gradient(90deg,#00e5ff,#0077ff);transition:.2s}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.15);border-radius:15px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.c-btn{background:#00e5ff;color:#06101c;font-weight:bold;padding:8px 12px;border-radius:10px;font-size:13px}
-.c-btn.done{background:#10b981;color:#fff}
-.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:16px;text-align:center;margin-bottom:15px;display:flex;flex-direction:column;align-items:center}
-#ton-connect{margin-top:10px}
-.nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 26px}
-.tab{flex:1;text-align:center;color:#7da2c7;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
-.tab.active{color:#00e5ff;background:rgba(0,229,255,.12)}
-.ico{font-size:20px;display:block;margin-bottom:2px}
+.pop{position:absolute;font-size:26px;font-weight:900;color:#00f2fe;pointer-events:none;animation:up .6s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-80px)}}
+.bar{height:10px;background:#161b29;border-radius:10px;overflow:hidden;margin-top:5px}
+.fill{height:100%;background:linear-gradient(90deg,#00f2fe,#4facfe);transition:.15s}
+.card{background:#131722;border:1px solid #22283a;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.b{background:#00f2fe;color:#000;border:none;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
+.b.ok{background:#10b981;color:#fff}
+.ton{background:#0088cc;border-radius:16px;padding:14px;text-align:center;margin-bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.nav{display:flex;background:#0e111a;border-top:1px solid #1e2436;padding:6px 6px 22px;gap:4px}
+.ni{flex:1;text-align:center;padding:6px;border-radius:10px;color:#64748b;font-size:11px;font-weight:700;cursor:pointer}
+.ni.act{background:#162238;color:#00f2fe}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="row"><span id="rk">Ліга: Новачок 🎁</span><span class="badge">+<span id="au">0</span>/сек</span></div>
-  <div class="bal">🎁 <span id="sc">0</span></div>
-</div>
+<div class="top"><span>🎁 Gift Hub</span><span class="lvl" id="rk">Bronze</span></div>
+<div class="bal">💎 <span id="bal">0</span></div>
+<div class="pph">Прибуток: <b style="color:#00f2fe" id="pph">+0</b> / год</div>
 
-<div class="pages">
-  <div class="page active" id="p1">
-    <div class="area" id="ar"><div id="btn">🎁</div></div>
-    <div>
-      <div class="en-txt"><span>⚡ Енергія</span><span><span id="en">500</span>/<span id="men">500</span></span></div>
-      <div class="bar"><div class="fill" id="fl"></div></div>
-    </div>
+<div class="main">
+  <div class="pg act" id="t1">
+    <div class="zn" id="zn"><div id="btn">🎁</div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:12px"><span>⚡ Енергія</span><span><b id="en">1000</b>/<span id="men">1000</span></span></div><div class="bar"><div class="fill" id="fl"></div></div></div>
   </div>
-
-  <div class="page" id="p2">
-    <div class="card" id="u1"><div><b>👆 Мультитап (Рів.<span id="l1">1</span>)</b><br><small>+1 за клік</small></div><div class="c-btn"><span id="c1">50</span> 🎁</div></div>
-    <div class="card" id="u2"><div><b>🔋 Енергія (Рів.<span id="l2">1</span>)</b><br><small>+250 ліміту</small></div><div class="c-btn"><span id="c2">50</span> 🎁</div></div>
-    <div class="card" id="u3"><div><b>📦 Майстерня (Рів.<span id="l3">0</span>)</b><br><small>+2/сек</small></div><div class="c-btn"><span id="c3">100</span> 🎁</div></div>
-    <div class="card" id="u4"><div><b>🏭 Фабрика подарунків (Рів.<span id="l4">0</span>)</b><br><small>+10/сек</small></div><div class="c-btn"><span id="c4">500</span> 🎁</div></div>
+  <div class="pg" id="t2">
+    <div class="card"><div><b>👆 Мультитап (Р.<span id="l1">1</span>)</b><br><small>+1 за тап</small></div><button class="b" onclick="u(1)"><span id="c1">100</span> 💎</button></div>
+    <div class="card"><div><b>🔋 Енергія (Р.<span id="l2">1</span>)</b><br><small>+500 ліміт</small></div><button class="b" onclick="u(2)"><span id="c2">100</span> 💎</button></div>
+    <div class="card"><div><b>🤖 Авто-бот (Р.<span id="l3">0</span>)</b><br><small>+3,600/год</small></div><button class="b" onclick="u(3)"><span id="c3">250</span> 💎</button></div>
+    <div class="card"><div><b>🚀 Mega Hub (Р.<span id="l4">0</span>)</b><br><small>+18,000/год</small></div><button class="b" onclick="u(4)"><span id="c4">1000</span> 💎</button></div>
   </div>
-
-  <div class="page" id="p3">
-    <div class="card" id="t1"><div><b>📅 Щоденний бонус</b></div><div class="c-btn" id="bt1">+500 🎁</div></div>
-    <div class="card" id="t2"><div><b>✈️ Канал Gift Hub</b></div><div class="c-btn" id="bt2">+1000 🎁</div></div>
-    <div class="card" id="t3"><div><b>💎 Бонус за старт</b></div><div class="c-btn" id="bt3">+2000 🎁</div></div>
+  <div class="pg" id="t3">
+    <div class="card"><div><b>📅 Щоденний бонус</b></div><button class="b" id="q1" onclick="q('q1',1000)">+1,000 💎</button></div>
+    <div class="card"><div><b>✈️ Канал проєкту</b></div><button class="b" id="q2" onclick="q('q2',2500)">+2,500 💎</button></div>
+    <div class="card"><div><b>👥 Запросити друга</b></div><button class="b" onclick="rf()">Посилання</button></div>
   </div>
-
-  <div class="page" id="p4">
-    <div class="w-box">
-      <div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div>
-      <div id="wSub" style="font-size:13px;margin-top:4px">Підключи гаманець для покупок</div>
-      <div id="ton-connect"></div>
-    </div>
-    <div class="card" onclick="buyPack(15000,'100000000')"><div><b>🎁 Малий бокс</b><br><small>+15,000 монет</small></div><div class="c-btn">0.1 TON</div></div>
-    <div class="card" onclick="buyPack(50000,'300000000')"><div><b>👑 Королівський бокс</b><br><small>+50,000 монет</small></div><div class="c-btn">0.3 TON</div></div>
-    <div class="card" onclick="buyPack(200000,'1000000000')"><div><b>💎 Мега Скарб</b><br><small>+200,000 монет</small></div><div class="c-btn">1 TON</div></div>
+  <div class="pg" id="t4">
+    <div class="ton"><b>💎 TON Гаманець</b><small id="ws">Підключи гаманець</small><div id="tc"></div></div>
+    <div class="card"><div><b>📦 Стартовий пак</b><br><small>+25,000 💎</small></div><button class="b" onclick="pay(25000,'100000000')">0.1 TON</button></div>
+    <div class="card"><div><b>👑 VIP Бокс</b><br><small>+100,000 💎</small></div><button class="b" onclick="pay(100000,'300000000')">0.3 TON</button></div>
   </div>
 </div>
 
 <div class="nav">
-  <div class="tab active" data-p="p1"><span class="ico">🎁</span>Тапати</div>
-  <div class="tab" data-p="p2"><span class="ico">🚀</span>Прокачка</div>
-  <div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div>
-  <div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div>
+  <div class="ni act" onclick="go('t1',this)">🎁<br>Тап</div>
+  <div class="ni" onclick="go('t2',this)">⛏️<br>Майнінг</div>
+  <div class="ni" onclick="go('t3',this)">🎯<br>Завдання</div>
+  <div class="ni" onclick="go('t4',this)">👛<br>Airdrop</div>
 </div>
 
 <script src="https://telegram.org"></script>
