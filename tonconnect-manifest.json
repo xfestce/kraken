@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kraken Tap</title>
+<script src="https://telegram.org"></script>
+<script src="https://unpkg.com"></script>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#fff;font-family:-apple-system,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.top{text-align:center;padding:15px;background:rgba(6,16,28,.6)}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#7da2c7;margin-bottom:8px}
+.badge{background:rgba(0,229,255,.15);color:#00e5ff;padding:3px 10px;border-radius:10px;font-weight:bold}
+.bal{font-size:38px;font-weight:800;color:#fff}
+.pages{flex:1;overflow-y:auto;padding:15px}
+.page{display:none;height:100%;flex-direction:column}
+.page.active{display:flex}
+.area{flex:1;display:flex;justify-content:center;align-items:center;position:relative}
+#btn{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#00d2ff,#005bb5);border:10px solid rgba(0,229,255,.25);box-shadow:0 0 45px rgba(0,180,255,.4);font-size:84px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.08s}
+#btn:active{transform:scale(.92)}
+.fly{position:absolute;font-size:26px;font-weight:bold;color:#00e5ff;pointer-events:none;animation:up .7s ease-out forwards}
+@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-80px)}}
+.en-txt{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#00e5ff,#0077ff);transition:.2s}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.15);border-radius:15px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.card:active{background:rgba(0,229,255,.15)}
+.c-btn{background:#00e5ff;color:#06101c;font-weight:bold;padding:8px 12px;border-radius:10px;font-size:13px;white-space:nowrap}
+.c-btn.done{background:#10b981;color:#fff}
+.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+#ton-connect{display:flex;justify-content:center;margin-top:10px}
+.buy-card-btn{width:100%;background:#10b981;color:#fff;border:none;padding:13px;border-radius:14px;font-weight:bold;font-size:14px;margin-bottom:14px;cursor:pointer;box-shadow:0 4px 15px rgba(16,185,129,.3)}
+.sec-t{font-size:14px;font-weight:bold;color:#7da2c7;margin:6px 0 10px}
+.nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 22px}
+.tab{flex:1;text-align:center;color:#7da2c7;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
+.tab.active{color:#00e5ff;background:rgba(0,229,255,.12)}
+.ico{font-size:20px;display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row"><span id="rk">Ліга: Кракен 🐙</span><span class="badge">+<span id="au">0</span>/сек</span></div>
+  <div class="bal">🌊 <span id="sc">0</span></div>
+</div>
+<div class="pages">
+  <div class="page active" id="p1">
+    <div class="area" id="ar"><div id="btn">🐙</div></div>
+    <div>
+      <div class="en-txt"><span>⚡ Енергія</span><span><span id="en">500</span>/<span id="men">500</span></span></div>
+      <div class="bar"><div class="fill" id="fl"></div></div>
+    </div>
+  </div>
+  <div class="page" id="p2">
+    <div class="card" id="u1"><div><b>🔱 Мультитап (Рів.<span id="l1">1</span>)</b><br><small>+1 за кожен клік</small></div><div class="c-btn"><span id="c1">50</span> 🌊</div></div>
+    <div class="card" id="u2"><div><b>🔋 Запас енергії (Рів.<span id="l2">1</span>)</b><br><small>+250 до ліміту</small></div><div class="c-btn"><span id="c2">50</span> 🌊</div></div>
+    <div class="card" id="u3"><div><b>🐚 Ферма перлин (Рів.<span id="l3">0</span>)</b><br><small>+2 монети/сек</small></div><div class="c-btn"><span id="c3">100</span> 🌊</div></div>
+    <div class="card" id="u4"><div><b>🏴‍☠️ Скарбниця (Рів.<span id="l4">0</span>)</b><br><small>+10 монет/сек</small></div><div class="c-btn"><span id="c4">500</span> 🌊</div></div>
+  </div>
+  <div class="page" id="p3">
+    <div class="card" id="t1"><div><b>📅 Щоденний бонус</b><br><small>Забирай нагороду</small></div><div class="c-btn" id="bt1">+500 🌊</div></div>
+    <div class="card" id="t2"><div><b>✈️ Канал Кракена</b><br><small>Підписка на спільноту</small></div><div class="c-btn" id="bt2">+1000 🌊</div></div>
+    <div class="card" id="t3"><div><b>💎 Бонус за старт</b><br><small>Подарунок новачку</small></div><div class="c-btn" id="bt3">+2000 🌊</div></div>
+  </div>
+  <div class="page" id="p4">
+    <div class="w-box">
+      <div style="font-size:17px;font-weight:bold">💎 Підключити крипто-гаманець</div>
+      <div id="ton-connect"></div>
+    </div>
+    <button class="buy-card-btn" onclick="buyCryptoCard()">💳 Поповнити TON з картки (Mono / Приват)</button>
+    <div class="sec-t">🛒 Купити 🌊 (зараховується на ваш TON)</div>
+    <div class="card" onclick="payTon(15000,'100000000')"><div><b>🌊 Мішок перлин</b><br><small>+15,000 монет на баланс</small></div><div class="c-btn">0.1 TON</div></div>
+    <div class="card" onclick="payTon(50000,'300000000')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет на баланс</small></div><div class="c-btn">0.3 TON</div></div>
+    <div class="card" onclick="payTon(200000,'1000000000')"><div><b>🔱 Скарб Океану</b><br><small>+200,000 монет на баланс</small></div><div class="c-btn">1 TON</div></div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="tab active" data-p="p1"><span class="ico">🐙</span>Тапати</div>
+  <div class="tab" data-p="p2"><span class="ico">🔱</span>Прокачка</div>
+  <div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div>
+  <div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div>
+</div>
+
+<script>
+const MY_TON = 'UQD5g86N5EKqaHGdExu_ObntnODsrd0VubcX5uPQa0bkHz06';
+
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
+let tonUI;
+try{
+  tonUI = new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl: 'https://netlify.app',
+    buttonRootId: 'ton-connect',
+    actionsConfiguration: { twaReturnUrl: 'https://t.me' }
+  });
+}catch(e){}
+
+let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{}};
+try{let sv=localStorage.getItem('krk7');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
+const g=id=>document.getElementById(id);
+
+function buyCryptoCard(){
+  try{ Telegram.WebApp.openTelegramLink('https://t.me'); }
+  catch(e){ window.open('https://t.me'); }
+}
+
+function ui(){
+  let au=d.m1*2+d.m2*10;
+  g('sc').textContent=Math.floor(d.s).toLocaleString();g('au').textContent=au;
+  g('en').textContent=d.e;g('men').textContent=d.me;g('fl').style.width=(d.e/d.me*100)+'%';
+  g('l1').textContent=d.p;g('c1').textContent=d.c1;g('l2').textContent=d.el;g('c2').textContent=d.c2;
+  g('l3').textContent=d.m1;g('c3').textContent=d.c3;g('l4').textContent=d.m2;g('c4').textContent=d.c4;
+  ['t1','t2','t3'].forEach(k=>{if(d.t[k]){g('b'+k).textContent='Готово ✓';g('b'+k).classList.add('done')}});
+  g('rk').textContent=d.s>=25000?'Ліга: Володар 👑':d.s>=5000?'Ліга: Гігант 🌊':d.s>=1000?'Ліга: Мисливець 🔱':'Ліга: Кракен 🐙';
+  try{localStorage.setItem('krk7',JSON.stringify(d))}catch(e){}
+}
+
+async function payTon(coins, nanoTon){
+  if(!tonUI || !tonUI.connected){
+    try{Telegram.WebApp.showAlert('Спочатку натисніть "Connect Wallet" зверху!')}catch(e){alert('Підключіть TON гаманець!')}
+    return;
+  }
+  try{
+    await tonUI.sendTransaction({
+      validUntil: Math.floor(Date.now()/1000) + 300,
+      messages: [{ address: MY_TON, amount: nanoTon }]
+    });
+    d.s += coins; ui();
+    try{Telegram.WebApp.showAlert('Оплата пройшла! +'+coins.toLocaleString()+' 🌊')}catch(e){}
+  }catch(err){}
+}
+
+g('btn').onclick=e=>{
+  if(d.e>=d.p){
+    d.s+=d.p;d.e-=d.p;
+    try{Telegram.WebApp.HapticFeedback.impactOccurred('light')}catch(x){}
+    let f=document.createElement('div');f.className='fly';f.textContent='+'+d.p;
+    let r=g('ar').getBoundingClientRect();
+    f.style.left=(e.clientX-r.left-15)+'px';f.style.top=(e.clientY-r.top-20)+'px';
+    g('ar').appendChild(f);setTimeout(()=>f.remove(),700);ui();
+  }
+};
+g('u1').onclick=()=>{if(d.s>=d.c1){d.s-=d.c1;d.p++;d.c1=Math.round(d.c1*1.7);ui()}};
+g('u2').onclick=()=>{if(d.s>=d.c2){d.s-=d.c2;d.el++;d.me+=250;d.e=d.me;d.c2=Math.round(d.c2*1.7);ui()}};
+g('u3').onclick=()=>{if(d.s>=d.c3){d.s-=d.c3;d.m1++;d.c3=Math.round(d.c3*1.7);ui()}};
+g('u4').onclick=()=>{if(d.s>=d.c4){d.s-=d.c4;d.m2++;d.c4=Math.round(d.c4*1.7);ui()}};
+g('t1').onclick=()=>{if(!d.t.t1){d.t.t1=1;d.s+=500;ui()}};
+g('t2').onclick=()=>{if(!d.t.t2){d.t.t2=1;d.s+=1000;ui()}};
+g('t3').onclick=()=>{if(!d.t.t3){d.t.t3=1;d.s+=2000;ui()}};
+document.querySelectorAll('.tab').forEach(tb=>tb.onclick=()=>{
+  document.querySelectorAll('.page,.tab').forEach(x=>x.classList.remove('active'));
+  g(tb.dataset.p).classList.add('active');tb.classList.add('active');
+});
+setInterval(()=>{if(d.e<d.me)d.e=Math.min(d.me,d.e+2);d.s+=(d.m1*2+d.m2*10);ui()},1000);
+ui();
+</script>
+</body>
+</html>
+
+
