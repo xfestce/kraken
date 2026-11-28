@@ -28,10 +28,9 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
 .card:active{background:rgba(0,229,255,.15)}
 .c-btn{background:#00e5ff;color:#06101c;font-weight:bold;padding:8px 12px;border-radius:10px;font-size:13px;white-space:nowrap}
 .c-btn.done{background:#10b981;color:#fff}
-.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
-#ton-connect{display:flex;justify-content:center;margin-top:10px}
-.buy-card-btn{width:100%;background:#10b981;color:#fff;border:none;padding:13px;border-radius:14px;font-weight:bold;font-size:14px;margin-bottom:14px;cursor:pointer;box-shadow:0 4px 15px rgba(16,185,129,.3)}
-.sec-t{font-size:14px;font-weight:bold;color:#7da2c7;margin:6px 0 10px}
+.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:18px;text-align:center;margin-bottom:15px;box-shadow:0 8px 25px rgba(0,119,255,.3)}
+#ton-connect{display:flex;justify-content:center;margin-top:12px}
+.sec-t{font-size:15px;font-weight:bold;color:#7da2c7;margin:8px 0 10px}
 .nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 22px}
 .tab{flex:1;text-align:center;color:#7da2c7;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
 .tab.active{color:#00e5ff;background:rgba(0,229,255,.12)}
@@ -64,11 +63,11 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
   </div>
   <div class="page" id="p4">
     <div class="w-box">
-      <div style="font-size:17px;font-weight:bold">💎 Підключити крипто-гаманець</div>
+      <div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div>
+      <div style="font-size:13px;opacity:.9;margin-top:4px">Підключи Tonkeeper або Telegram Wallet</div>
       <div id="ton-connect"></div>
     </div>
-    <button class="buy-card-btn" onclick="buyCryptoCard()">💳 Поповнити TON з картки (Mono / Приват)</button>
-    <div class="sec-t">🛒 Купити 🌊 (зараховується на ваш TON)</div>
+    <div class="sec-t">🛒 Купити монети 🌊 за TON</div>
     <div class="card" onclick="payTon(15000,'100000000')"><div><b>🌊 Мішок перлин</b><br><small>+15,000 монет на баланс</small></div><div class="c-btn">0.1 TON</div></div>
     <div class="card" onclick="payTon(50000,'300000000')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет на баланс</small></div><div class="c-btn">0.3 TON</div></div>
     <div class="card" onclick="payTon(200000,'1000000000')"><div><b>🔱 Скарб Океану</b><br><small>+200,000 монет на баланс</small></div><div class="c-btn">1 TON</div></div>
@@ -96,13 +95,8 @@ try{
 }catch(e){}
 
 let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{}};
-try{let sv=localStorage.getItem('krk7');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
+try{let sv=localStorage.getItem('krk8');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
 const g=id=>document.getElementById(id);
-
-function buyCryptoCard(){
-  try{ Telegram.WebApp.openTelegramLink('https://t.me'); }
-  catch(e){ window.open('https://t.me'); }
-}
 
 function ui(){
   let au=d.m1*2+d.m2*10;
@@ -112,7 +106,7 @@ function ui(){
   g('l3').textContent=d.m1;g('c3').textContent=d.c3;g('l4').textContent=d.m2;g('c4').textContent=d.c4;
   ['t1','t2','t3'].forEach(k=>{if(d.t[k]){g('b'+k).textContent='Готово ✓';g('b'+k).classList.add('done')}});
   g('rk').textContent=d.s>=25000?'Ліга: Володар 👑':d.s>=5000?'Ліга: Гігант 🌊':d.s>=1000?'Ліга: Мисливець 🔱':'Ліга: Кракен 🐙';
-  try{localStorage.setItem('krk7',JSON.stringify(d))}catch(e){}
+  try{localStorage.setItem('krk8',JSON.stringify(d))}catch(e){}
 }
 
 async function payTon(coins, nanoTon){
@@ -156,5 +150,3 @@ ui();
 </script>
 </body>
 </html>
-
-
