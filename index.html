@@ -34,8 +34,10 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
 .ico{font-size:20px;display:block;margin-bottom:2px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.m-box{background:#0f2942;border:1px solid #00e5ff;border-radius:20px;padding:20px;width:100%;max-width:340px;text-align:center}
-.m-btn{width:100%;padding:12px;border-radius:12px;border:none;font-weight:bold;font-size:14px;margin-top:10px;cursor:pointer}
+.m-box{background:#0f2942;border:1px solid #00e5ff;border-radius:20px;padding:18px;width:100%;max-width:340px;text-align:center}
+.m-btn{width:100%;padding:12px;border-radius:12px;border:none;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.w-opt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:12px;border-radius:14px;margin-top:8px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left}
+.w-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -54,30 +56,25 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
     <div class="card" id="t3"><div><b>💎 Бонус за старт</b></div><div class="c-btn" id="bt3">+2000 🌊</div></div>
   </div>
   <div class="page" id="p4">
-    <div class="w-box"><div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div><div id="wSub" style="font-size:13px;margin-top:4px">Підключи Tonkeeper або Wallet</div><button class="w-btn" id="wBtn">💎 Connect TON Wallet</button></div>
+    <div class="w-box"><div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div><div id="wSub" style="font-size:13px;margin-top:4px">Обери гаманець для підключення</div><button class="w-btn" id="wBtn">💎 Connect Wallet</button></div>
     <div class="card" onclick="openPay(15000,'100000000','0.1')"><div><b>🌊 Мішок перлин</b><br><small>+15,000 монет</small></div><div class="c-btn">0.1 TON</div></div>
     <div class="card" onclick="openPay(50000,'300000000','0.3')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет</small></div><div class="c-btn">0.3 TON</div></div>
     <div class="card" onclick="openPay(200000,'1000000000','1')"><div><b>🔱 Скарб Океану</b><br><small>+200,000 монет</small></div><div class="c-btn">1 TON</div></div>
   </div>
 </div>
-<div class="modal" id="payModal"><div class="m-box"><h3 style="margin:0 0 8px">💎 Оплата <span id="mTon">0.1</span> TON</h3><button class="m-btn" style="background:#0098ea;color:#fff" onclick="sendTon()">🚀 Відкрити Tonkeeper</button><button class="m-btn" style="background:#10b981;color:#fff" onclick="donePay()">✅ Я оплатив (+<span id="mCoins">15000</span> 🌊)</button><button class="m-btn" style="background:transparent;color:#7da2c7" onclick="g('payModal').classList.remove('open')">Скасувати</button></div></div>
+<div class="modal" id="wModal"><div class="m-box"><h3 style="margin:0 0 6px">💎 Підключити гаманець</h3>
+  <div class="w-opt" onclick="connW('Telegram Wallet')"><div class="w-ico" style="background:#24A1DE">✈️</div><div><b>Telegram Wallet</b><br><small style="color:#7da2c7">Вбудований у Telegram</small></div></div>
+  <div class="w-opt" onclick="connW('Tonkeeper')"><div class="w-ico" style="background:#0098EA">💎</div><div><b>Tonkeeper</b><br><small style="color:#7da2c7">Популярний TON-гаманець</small></div></div>
+  <div class="w-opt" onclick="connW('MyTonWallet')"><div class="w-ico" style="background:#10b981">🛡️</div><div><b>MyTonWallet</b><br><small style="color:#7da2c7">Веб та мобільний гаманець</small></div></div>
+  <button class="m-btn" style="background:transparent;color:#7da2c7" onclick="document.getElementById('wModal').classList.remove('open')">Скасувати</button>
+</div></div>
+<div class="modal" id="payModal"><div class="m-box"><h3 style="margin:0 0 6px">💎 Оплата <span id="mTon">0.1</span> TON</h3><div style="font-size:12px;color:#7da2c7">Код платежу: <b id="mMemo" style="color:#00e5ff"></b></div>
+  <button class="m-btn" style="background:#24A1DE;color:#fff" onclick="sendTon('tg')">✈️ Оплатити через Telegram Wallet</button>
+  <button class="m-btn" style="background:#0098EA;color:#fff" onclick="sendTon('tk')">💎 Оплатити через Tonkeeper</button>
+  <button class="m-btn" id="chkBtn" style="background:#10b981;color:#fff" onclick="verifyTon()">🔍 Перевірити оплату в блокчейні</button>
+  <button class="m-btn" style="background:transparent;color:#7da2c7" onclick="document.getElementById('payModal').classList.remove('open')">Скасувати</button>
+</div></div>
 <div class="nav"><div class="tab active" data-p="p1"><span class="ico">🐙</span>Тапати</div><div class="tab" data-p="p2"><span class="ico">🔱</span>Прокачка</div><div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div><div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div></div>
-<script>
-const TON='UQD5g86N5EKqaHGdExu_ObntnODsrd0VubcX5uPQa0bkHz06';let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{},w:''};
-try{let sv=localStorage.getItem('krk11');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
-const g=id=>document.getElementById(id);let pC=0,pN='100000000';
-function ui(){
-  g('sc').textContent=Math.floor(d.s).toLocaleString();g('au').textContent=d.m1*2+d.m2*10;g('en').textContent=d.e;g('men').textContent=d.me;g('fl').style.width=(d.e/d.me*100)+'%';
-  g('l1').textContent=d.p;g('c1').textContent=d.c1;g('l2').textContent=d.el;g('c2').textContent=d.c2;g('l3').textContent=d.m1;g('c3').textContent=d.c3;g('l4').textContent=d.m2;g('c4').textContent=d.c4;
-  ['t1','t2','t3'].forEach(k=>{if(d.t[k]){g('b'+k).textContent='Готово ✓';g('b'+k).classList.add('done')}});
-  g('wSub').textContent=d.w?'Підключено: '+d.w:'Підключи Tonkeeper або Wallet';g('wBtn').textContent=d.w?'✓ '+d.w:'💎 Connect TON Wallet';g('wBtn').classList.toggle('ok',!!d.w);
-  g('rk').textContent=d.s>=25000?'Ліга: Володар 👑':d.s>=5000?'Ліга: Гігант 🌊':d.s>=1000?'Ліга: Мисливець 🔱':'Ліга: Кракен 🐙';
-  try{localStorage.setItem('krk11',JSON.stringify(d))}catch(e){}
-}
-g('wBtn').onclick=()=>{if(d.w){d.w='';ui();return}let v=prompt('Введіть TON адресу:','UQBx...Wallet');if(v){d.w=v.length>12?v.slice(0,5)+'...'+v.slice(-4):v;ui()}};
-function openPay(c,n,t){pC=c;pN=n;g('mTon').textContent=t;g('mCoins').textContent=c.toLocaleString();g('payModal').classList.add('open')}
-function sendTon(){window.location.href='ton:'+'/'+'/transfer/'+TON+'?amount='+pN}
-function donePay(){d.s+=pC;ui();g('payModal').classList.remove('open')}
-g('btn').onclick=e=>{if(d.e>=d.p){d.s+=d.p;d.e-=d.p;let f=document.createElement('div');f.className='fly';f.textContent='+'+d.p;let r=g('ar').getBoundingClientRect();f.style.left=(e.clientX-r.left-15)+'px';f.style.top=(e.clientY-r.top-20)+'px';g('ar').appendChild(f);setTimeout(()=>f.remove(),700);ui()}};
-g('u1').onclick=()=>{if(d.s>=d.c1){d.s-=d.c1;d.p++;d.c1=Math.round(d.c1*1.7);ui()}};g('u2').onclick=()=>{if(d.s>=d.c2){d.s-=d.c2;d.el++;d.me+=250;d.e=d.me;d.c2=Math.round(d.c2*1.7);ui()}};
-g('u3').onclick=()=>{if(d.s
+<script src="app.js"></script>
+</body>
+</html>
