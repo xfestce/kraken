@@ -1,8 +1,10 @@
 const TON='UQD5g86N5EKqaHGdExu_ObntnODsrd0VubcX5uPQa0bkHz06';
 let d={s:0,e:500,me:500,p:1,c1:50,el:1,c2:50,m1:0,c3:100,m2:0,c4:500,t:{},w:'',wn:'',tx:[]};
-try{let sv=localStorage.getItem('krk14');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
+try{let sv=localStorage.getItem('krk15');if(sv)d=Object.assign(d,JSON.parse(sv))}catch(e){}
 const g=id=>document.getElementById(id);
 let pC=0,pN='100000000',pM='';
+
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}
 
 function ui(){
   g('sc').textContent=Math.floor(d.s).toLocaleString();
@@ -18,7 +20,7 @@ function ui(){
   g('wBtn').textContent=d.w?'✓ '+d.wn+' ('+d.w.slice(0,5)+'...)':'💎 Connect Wallet';
   g('wBtn').classList.toggle('ok',!!d.w);
   g('rk').textContent=d.s>=25000?'Ліга: Володар 👑':d.s>=5000?'Ліга: Гігант 🌊':d.s>=1000?'Ліга: Мисливець 🔱':'Ліга: Кракен 🐙';
-  try{localStorage.setItem('krk14',JSON.stringify(d))}catch(e){}
+  try{localStorage.setItem('krk15',JSON.stringify(d))}catch(e){}
 }
 
 g('wBtn').onclick=()=>{if(d.w){d.w='';d.wn='';ui()}else g('wModal').classList.add('open')};
@@ -34,16 +36,26 @@ window.openPay=(c,n,t)=>{
 };
 window.sendTon=app=>{
   let q=TON+'?amount='+pN+'&text='+pM;
-  window.location.href=app==='tg'?'https:'+'/'+'/t.me/wallet/start?startapp=ton_transfer_'+q:'ton:'+'/'+'/transfer/'+q;
+  let link=app==='tg'?'https:'+'/'+'/t.me/wallet?startattach=ton_transfer_'+q:'https:'+'/'+'/://tonkeeper.com;
+  try{
+    if(app==='tg'&&window.Telegram&&Telegram.WebApp.openTelegramLink) Telegram.WebApp.openTelegramLink(link);
+    else if(window.Telegram&&Telegram.WebApp.openLink) Telegram.WebApp.openLink(link);
+    else window.open(link,'_blank');
+  }catch(e){window.open(link,'_blank')}
 };
 window.verifyTon=async()=>{
   let b=g('chkBtn');b.textContent='⏳ Перевіряємо блокчейн...';
   try{
-    let r=await fetch('https:'+'/'+'/://toncenter.com'),j=await r.json();
-    let ok=(j.result||[]).find(t=>t.in_msg&&Number(t.in_msg.value)>=Number(pN)&&(t.in_msg.message===pM)&&!d.tx.includes(t.transaction_id.hash));
-    if(ok){d.tx.push(ok.transaction_id.hash);d.s+=pC;ui();g('payModal').classList.remove('open');alert('✅ Оплата підтверджена! +'+pC.toLocaleString()+' 🌊')}
-    else alert('❌ Платіж з кодом '+pM+' ще не надійшов. Зачекайте 15 сек після переказу і натисніть ще раз.');
-  }catch(e){alert('Помилка перевірки, спробуйте ще раз.')}
+    let r=await fetch('https:'+'/'+'/tonapi.io/v2/blockchain/accounts/'+TON+'/transactions?limit=15');
+    let j=await r.json();
+    let ok=(j.transactions||[]).find(t=>t.in_msg&&Number(t.in_msg.value)>=Number(pN)&&(t.in_msg.decoded_body&&t.in_msg.decoded_body.text===pM)&&!d.tx.includes(t.hash));
+    if(ok){
+      d.tx.push(ok.hash);d.s+=pC;ui();g('payModal').classList.remove('open');
+      alert('✅ Оплата підтверджена! +'+pC.toLocaleString()+' 🌊');
+    }else{
+      alert('❌ Платіж з кодом '+pM+' ще не знайдено. Якщо ви вже переказали TON, зачекайте 15 сек і натисніть ще раз.');
+    }
+  }catch(e){alert('Мережа TON зараз зайнята, спробуйте натиснути перевірку ще раз через 5 секунд.')}
   b.textContent='🔍 Перевірити оплату в блокчейні';
 };
 
