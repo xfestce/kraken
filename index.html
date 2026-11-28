@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Kraken Tap</title>
+<title>Gift Hub</title>
+<script src="https://telegram.org"></script>
+<script src="https://unpkg.com"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#fff;font-family:-apple-system,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
@@ -25,56 +27,61 @@ body{margin:0;background:radial-gradient(circle at top,#0f2942,#06101c);color:#f
 .card{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.15);border-radius:15px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .c-btn{background:#00e5ff;color:#06101c;font-weight:bold;padding:8px 12px;border-radius:10px;font-size:13px}
 .c-btn.done{background:#10b981;color:#fff}
-.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:16px;text-align:center;margin-bottom:15px}
-.w-btn{background:#fff;color:#005bb5;border:none;padding:12px;border-radius:12px;font-weight:800;font-size:15px;margin-top:10px;width:100%;cursor:pointer}
-.w-btn.ok{background:#10b981;color:#fff}
+.w-box{background:linear-gradient(135deg,#0077ff,#00c6ff);border-radius:18px;padding:16px;text-align:center;margin-bottom:15px;display:flex;flex-direction:column;align-items:center}
+#ton-connect{margin-top:10px}
 .nav{display:flex;background:#0a1929;border-top:1px solid rgba(0,229,255,.15);padding:8px 6px 26px}
 .tab{flex:1;text-align:center;color:#7da2c7;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer}
 .tab.active{color:#00e5ff;background:rgba(0,229,255,.12)}
 .ico{font-size:20px;display:block;margin-bottom:2px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.m-box{background:#0f2942;border:1px solid #00e5ff;border-radius:20px;padding:18px;width:100%;max-width:340px;text-align:center}
-.m-btn{width:100%;padding:12px;border-radius:12px;border:none;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.w-opt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:12px;border-radius:14px;margin-top:8px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left}
-.w-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;flex-shrink:0}
 </style>
 </head>
 <body>
-<div class="top"><div class="row"><span id="rk">Ліга: Кракен 🐙</span><span class="badge">+<span id="au">0</span>/сек</span></div><div class="bal">🌊 <span id="sc">0</span></div></div>
+<div class="top">
+  <div class="row"><span id="rk">Ліга: Новачок 🎁</span><span class="badge">+<span id="au">0</span>/сек</span></div>
+  <div class="bal">🎁 <span id="sc">0</span></div>
+</div>
+
 <div class="pages">
-  <div class="page active" id="p1"><div class="area" id="ar"><div id="btn">🐙</div></div><div><div class="en-txt"><span>⚡ Енергія</span><span><span id="en">500</span>/<span id="men">500</span></span></div><div class="bar"><div class="fill" id="fl"></div></div></div></div>
+  <div class="page active" id="p1">
+    <div class="area" id="ar"><div id="btn">🎁</div></div>
+    <div>
+      <div class="en-txt"><span>⚡ Енергія</span><span><span id="en">500</span>/<span id="men">500</span></span></div>
+      <div class="bar"><div class="fill" id="fl"></div></div>
+    </div>
+  </div>
+
   <div class="page" id="p2">
-    <div class="card" id="u1"><div><b>🔱 Мультитап (Рів.<span id="l1">1</span>)</b><br><small>+1 за клік</small></div><div class="c-btn"><span id="c1">50</span> 🌊</div></div>
-    <div class="card" id="u2"><div><b>🔋 Енергія (Рів.<span id="l2">1</span>)</b><br><small>+250 ліміту</small></div><div class="c-btn"><span id="c2">50</span> 🌊</div></div>
-    <div class="card" id="u3"><div><b>🐚 Ферма (Рів.<span id="l3">0</span>)</b><br><small>+2/сек</small></div><div class="c-btn"><span id="c3">100</span> 🌊</div></div>
-    <div class="card" id="u4"><div><b>🏴‍☠️ Скарбниця (Рів.<span id="l4">0</span>)</b><br><small>+10/сек</small></div><div class="c-btn"><span id="c4">500</span> 🌊</div></div>
+    <div class="card" id="u1"><div><b>👆 Мультитап (Рів.<span id="l1">1</span>)</b><br><small>+1 за клік</small></div><div class="c-btn"><span id="c1">50</span> 🎁</div></div>
+    <div class="card" id="u2"><div><b>🔋 Енергія (Рів.<span id="l2">1</span>)</b><br><small>+250 ліміту</small></div><div class="c-btn"><span id="c2">50</span> 🎁</div></div>
+    <div class="card" id="u3"><div><b>📦 Майстерня (Рів.<span id="l3">0</span>)</b><br><small>+2/сек</small></div><div class="c-btn"><span id="c3">100</span> 🎁</div></div>
+    <div class="card" id="u4"><div><b>🏭 Фабрика подарунків (Рів.<span id="l4">0</span>)</b><br><small>+10/сек</small></div><div class="c-btn"><span id="c4">500</span> 🎁</div></div>
   </div>
+
   <div class="page" id="p3">
-    <div class="card" id="t1"><div><b>📅 Щоденний бонус</b></div><div class="c-btn" id="bt1">+500 🌊</div></div>
-    <div class="card" id="t2"><div><b>✈️ Канал Кракена</b></div><div class="c-btn" id="bt2">+1000 🌊</div></div>
-    <div class="card" id="t3"><div><b>💎 Бонус за старт</b></div><div class="c-btn" id="bt3">+2000 🌊</div></div>
+    <div class="card" id="t1"><div><b>📅 Щоденний бонус</b></div><div class="c-btn" id="bt1">+500 🎁</div></div>
+    <div class="card" id="t2"><div><b>✈️ Канал Gift Hub</b></div><div class="c-btn" id="bt2">+1000 🎁</div></div>
+    <div class="card" id="t3"><div><b>💎 Бонус за старт</b></div><div class="c-btn" id="bt3">+2000 🎁</div></div>
   </div>
+
   <div class="page" id="p4">
-    <div class="w-box"><div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div><div id="wSub" style="font-size:13px;margin-top:4px">Обери гаманець для підключення</div><button class="w-btn" id="wBtn">💎 Connect Wallet</button></div>
-    <div class="card" onclick="openPay(15000,'100000000','0.1')"><div><b>🌊 Мішок перлин</b><br><small>+15,000 монет</small></div><div class="c-btn">0.1 TON</div></div>
-    <div class="card" onclick="openPay(50000,'300000000','0.3')"><div><b>👑 Скриня Кракена</b><br><small>+50,000 монет</small></div><div class="c-btn">0.3 TON</div></div>
-    <div class="card" onclick="openPay(200000,'1000000000','1')"><div><b>🔱 Скарб Океану</b><br><small>+200,000 монет</small></div><div class="c-btn">1 TON</div></div>
+    <div class="w-box">
+      <div style="font-size:18px;font-weight:bold">💎 TON Гаманець</div>
+      <div id="wSub" style="font-size:13px;margin-top:4px">Підключи гаманець для покупок</div>
+      <div id="ton-connect"></div>
+    </div>
+    <div class="card" onclick="buyPack(15000,'100000000')"><div><b>🎁 Малий бокс</b><br><small>+15,000 монет</small></div><div class="c-btn">0.1 TON</div></div>
+    <div class="card" onclick="buyPack(50000,'300000000')"><div><b>👑 Королівський бокс</b><br><small>+50,000 монет</small></div><div class="c-btn">0.3 TON</div></div>
+    <div class="card" onclick="buyPack(200000,'1000000000')"><div><b>💎 Мега Скарб</b><br><small>+200,000 монет</small></div><div class="c-btn">1 TON</div></div>
   </div>
 </div>
-<div class="modal" id="wModal"><div class="m-box"><h3 style="margin:0 0 6px">💎 Підключити гаманець</h3>
-  <div class="w-opt" onclick="connW('Telegram Wallet')"><div class="w-ico" style="background:#24A1DE">✈️</div><div><b>Telegram Wallet</b><br><small style="color:#7da2c7">Вбудований у Telegram</small></div></div>
-  <div class="w-opt" onclick="connW('Tonkeeper')"><div class="w-ico" style="background:#0098EA">💎</div><div><b>Tonkeeper</b><br><small style="color:#7da2c7">Популярний TON-гаманець</small></div></div>
-  <div class="w-opt" onclick="connW('MyTonWallet')"><div class="w-ico" style="background:#10b981">🛡️</div><div><b>MyTonWallet</b><br><small style="color:#7da2c7">Веб та мобільний гаманець</small></div></div>
-  <button class="m-btn" style="background:transparent;color:#7da2c7" onclick="document.getElementById('wModal').classList.remove('open')">Скасувати</button>
-</div></div>
-<div class="modal" id="payModal"><div class="m-box"><h3 style="margin:0 0 6px">💎 Оплата <span id="mTon">0.1</span> TON</h3><div style="font-size:12px;color:#7da2c7">Код платежу: <b id="mMemo" style="color:#00e5ff"></b></div>
-  <button class="m-btn" style="background:#24A1DE;color:#fff" onclick="sendTon('tg')">✈️ Оплатити через Telegram Wallet</button>
-  <button class="m-btn" style="background:#0098EA;color:#fff" onclick="sendTon('tk')">💎 Оплатити через Tonkeeper</button>
-  <button class="m-btn" id="chkBtn" style="background:#10b981;color:#fff" onclick="verifyTon()">🔍 Перевірити оплату в блокчейні</button>
-  <button class="m-btn" style="background:transparent;color:#7da2c7" onclick="document.getElementById('payModal').classList.remove('open')">Скасувати</button>
-</div></div>
-<div class="nav"><div class="tab active" data-p="p1"><span class="ico">🐙</span>Тапати</div><div class="tab" data-p="p2"><span class="ico">🔱</span>Прокачка</div><div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div><div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div></div>
+
+<div class="nav">
+  <div class="tab active" data-p="p1"><span class="ico">🎁</span>Тапати</div>
+  <div class="tab" data-p="p2"><span class="ico">🚀</span>Прокачка</div>
+  <div class="tab" data-p="p3"><span class="ico">💎</span>Завдання</div>
+  <div class="tab" data-p="p4"><span class="ico">👛</span>Гаманець</div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
